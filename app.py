@@ -7817,30 +7817,23 @@ elif secao == "🔍  Buscas & Conversão":
 elif secao == "🛫  Sourcing Aéreo":
     import streamlit.components.v1 as components
     from pathlib import Path
-    st.markdown("""
+    st.markdown(f"""
     <style>
-    [data-testid="stSidebar"]        { display: none !important; }
-    [data-testid="collapsedControl"] { display: none !important; }
-    .block-container { padding: 0 !important; max-width: 100% !important; }
-    header[data-testid="stHeader"] { display: none !important; }
-    div[data-testid="stButton"] {
-        position: fixed !important; bottom: 24px !important; right: 24px !important;
-        z-index: 9999 !important; margin: 0 !important;
-    }
-    div[data-testid="stButton"] > button {
-        background: white !important; border: 1px solid #E2E8F0 !important;
-        border-radius: 24px !important; padding: 8px 20px !important;
-        font-size: 13px !important; font-weight: 600 !important; color: #475569 !important;
-        box-shadow: 0 2px 12px rgba(0,0,0,0.10) !important; cursor: pointer !important;
-    }
-    div[data-testid="stButton"] > button:hover {
-        border-color: #1890FF !important; color: #1890FF !important;
-        box-shadow: 0 4px 16px rgba(24,144,255,0.18) !important;
-        background: #F0F7FF !important;
-    }
+    [data-testid="stSidebar"]        {{ display: none !important; }}
+    [data-testid="collapsedControl"] {{ display: none !important; }}
+    header[data-testid="stHeader"]   {{ display: none !important; }}
+    .block-container {{ padding: 0 !important; max-width: 100% !important; }}
+    div[data-testid="stButton"]      {{ display: none !important; }}
     </style>
+    <a href="?" style="position:fixed;top:14px;left:20px;z-index:9999;
+       display:flex;align-items:center;gap:8px;text-decoration:none;
+       background:white;border:1px solid #E2E8F0;border-radius:24px;
+       padding:6px 14px 6px 10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+      <img src="{_logo_data_url}" style="height:22px;width:auto;display:block;filter:brightness(0);">
+      <span style="font-size:12px;font-weight:600;color:#475569;font-family:Inter,sans-serif;">Início</span>
+    </a>
     """, unsafe_allow_html=True)
-    st.button("← Início", key="btn_back_sourcing", on_click=_nav_home)
+    st.button("x", key="btn_back_sourcing", on_click=_nav_home)
     _sourcing_path = Path(__file__).parent / "painel_sourcing.html"
     if _sourcing_path.exists():
         components.html(_sourcing_path.read_text(encoding="utf-8"), height=960, scrolling=True)
@@ -7850,30 +7843,23 @@ elif secao == "🛫  Sourcing Aéreo":
 elif secao == "🗺️  Mapa Cias Aéreas":
     import streamlit.components.v1 as components
     from pathlib import Path
-    st.markdown("""
+    st.markdown(f"""
     <style>
-    [data-testid="stSidebar"]        { display: none !important; }
-    [data-testid="collapsedControl"] { display: none !important; }
-    .block-container { padding: 0 !important; max-width: 100% !important; }
-    header[data-testid="stHeader"] { display: none !important; }
-    div[data-testid="stButton"] {
-        position: fixed !important; bottom: 24px !important; right: 24px !important;
-        z-index: 9999 !important; margin: 0 !important;
-    }
-    div[data-testid="stButton"] > button {
-        background: white !important; border: 1px solid #E2E8F0 !important;
-        border-radius: 24px !important; padding: 8px 20px !important;
-        font-size: 13px !important; font-weight: 600 !important; color: #475569 !important;
-        box-shadow: 0 2px 12px rgba(0,0,0,0.10) !important; cursor: pointer !important;
-    }
-    div[data-testid="stButton"] > button:hover {
-        border-color: #1890FF !important; color: #1890FF !important;
-        box-shadow: 0 4px 16px rgba(24,144,255,0.18) !important;
-        background: #F0F7FF !important;
-    }
+    [data-testid="stSidebar"]        {{ display: none !important; }}
+    [data-testid="collapsedControl"] {{ display: none !important; }}
+    header[data-testid="stHeader"]   {{ display: none !important; }}
+    .block-container {{ padding: 0 !important; max-width: 100% !important; }}
+    div[data-testid="stButton"]      {{ display: none !important; }}
     </style>
+    <a href="?" style="position:fixed;top:14px;left:20px;z-index:9999;
+       display:flex;align-items:center;gap:8px;text-decoration:none;
+       background:white;border:1px solid #E2E8F0;border-radius:24px;
+       padding:6px 14px 6px 10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+      <img src="{_logo_data_url}" style="height:22px;width:auto;display:block;filter:brightness(0);">
+      <span style="font-size:12px;font-weight:600;color:#475569;font-family:Inter,sans-serif;">Início</span>
+    </a>
     """, unsafe_allow_html=True)
-    st.button("← Início", key="btn_back_mapa", on_click=_nav_home)
+    st.button("x", key="btn_back_mapa", on_click=_nav_home)
     _mapa_path = Path(__file__).parent / "mapa_cias_aereas.html"
     if _mapa_path.exists():
         components.html(_mapa_path.read_text(encoding="utf-8"), height=960, scrolling=True)

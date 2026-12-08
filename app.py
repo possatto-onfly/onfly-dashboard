@@ -4651,95 +4651,122 @@ if secao is None:
     </style>
     <div class="hub-brand-name">onfly</div>
     <div class="hub-brand-tag">Central de Agentes</div>
-
-    <div style="display:flex;justify-content:center;gap:64px;padding:48px 0 24px;flex-wrap:wrap;">
-
-      <div class="agent-wrap" onclick="window.location.search='?nav=analytics'">
-        <svg width="80" height="90" viewBox="0 0 36 40" fill="none">
-          <rect x="6" y="10" width="24" height="18" rx="5" fill="#378ADD"/>
-          <circle cx="13" cy="18" r="3" fill="white"/>
-          <circle cx="23" cy="18" r="3" fill="white"/>
-          <circle cx="13" cy="18" r="1.5" fill="#1a5fa8"/>
-          <circle cx="23" cy="18" r="1.5" fill="#1a5fa8"/>
-          <rect x="14" y="22" width="8" height="2" rx="1" fill="white"/>
-          <rect x="16" y="4" width="4" height="7" rx="2" fill="#378ADD"/>
-          <circle cx="18" cy="4" r="1.5" fill="#1a5fa8"/>
-          <rect x="2" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
-          <rect x="30" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
-          <rect x="8" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
-          <rect x="22" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
-        </svg>
-        <span class="agent-name">Analytics</span>
-        <div class="agent-tooltip">GMV, Take Rate, Cias Aéreas, Destinos e Clientes</div>
-      </div>
-
-      <div class="agent-wrap" onclick="window.location.search='?nav=sourcing'">
-        <svg width="80" height="90" viewBox="0 0 36 40" fill="none">
-          <rect x="6" y="10" width="24" height="18" rx="5" fill="#1D9E75"/>
-          <circle cx="13" cy="18" r="3" fill="white"/>
-          <circle cx="23" cy="18" r="3" fill="white"/>
-          <circle cx="13" cy="18" r="1.5" fill="#0a6e50"/>
-          <circle cx="23" cy="18" r="1.5" fill="#0a6e50"/>
-          <path d="M13 23 L18 21 L23 23" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <rect x="16" y="4" width="4" height="7" rx="2" fill="#1D9E75"/>
-          <circle cx="18" cy="4" r="1.5" fill="#0a6e50"/>
-          <rect x="2" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
-          <rect x="30" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
-          <rect x="8" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
-          <rect x="22" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
-        </svg>
-        <span class="agent-name">Sourcing Aéreo</span>
-        <div class="agent-tooltip">Painel de controle do time de sourcing</div>
-      </div>
-
-      <div class="agent-wrap" onclick="window.location.search='?nav=mapa'">
-        <svg width="80" height="90" viewBox="0 0 36 40" fill="none">
-          <rect x="6" y="10" width="24" height="18" rx="5" fill="#BA7517"/>
-          <circle cx="13" cy="18" r="3" fill="white"/>
-          <circle cx="23" cy="18" r="3" fill="white"/>
-          <circle cx="13" cy="18" r="1.5" fill="#7a4c0a"/>
-          <circle cx="23" cy="18" r="1.5" fill="#7a4c0a"/>
-          <circle cx="18" cy="22" r="2" stroke="white" stroke-width="1.2" fill="none"/>
-          <line x1="18" y1="20" x2="18" y2="18" stroke="white" stroke-width="1.2"/>
-          <rect x="16" y="4" width="4" height="7" rx="2" fill="#BA7517"/>
-          <circle cx="18" cy="4" r="1.5" fill="#7a4c0a"/>
-          <rect x="2" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
-          <rect x="30" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
-          <rect x="8" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
-          <rect x="22" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
-        </svg>
-        <span class="agent-name">Mapa Cias Aéreas</span>
-        <div class="agent-tooltip">Mapeamento visual dos acordos aéreos</div>
-      </div>
-
-    </div>
-
-    <style>
-    .agent-wrap {
-        display: inline-flex; flex-direction: column; align-items: center;
-        cursor: pointer; position: relative; padding: 12px 20px 40px; user-select: none;
-    }
-    .agent-wrap svg { transition: transform 0.2s ease; }
-    .agent-wrap:hover svg { transform: translateY(-8px) scale(1.08); }
-    .agent-name {
-        font-size: 0.95rem; font-weight: 700; color: #1D2939;
-        margin-top: 10px; transition: color 0.2s;
-    }
-    .agent-wrap:hover .agent-name { color: #1890FF; }
-    .agent-tooltip {
-        opacity: 0; visibility: hidden; pointer-events: none;
-        position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-        background: #1D2939; color: white; font-size: 0.72rem;
-        padding: 5px 12px; border-radius: 8px; white-space: nowrap;
-        transition: opacity 0.18s ease;
-    }
-    .agent-tooltip::before {
-        content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
-        border: 5px solid transparent; border-bottom-color: #1D2939; border-top: 0;
-    }
-    .agent-wrap:hover .agent-tooltip { opacity: 1; visibility: visible; }
-    </style>
     """, unsafe_allow_html=True)
+
+    import streamlit.components.v1 as _components
+    _components.html("""
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+* { margin: 0; box-sizing: border-box; }
+body {
+    background: transparent;
+    display: flex; justify-content: center; align-items: flex-start;
+    gap: 72px; padding: 40px 24px 16px; flex-wrap: wrap;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+}
+.agent {
+    cursor: pointer; text-align: center;
+    position: relative; padding-bottom: 40px;
+    user-select: none;
+}
+.agent svg { display: block; transition: transform 0.22s ease; }
+.agent:hover svg { transform: translateY(-10px) scale(1.1); }
+.agent-name {
+    display: block; margin-top: 12px;
+    font-size: 15px; font-weight: 700; color: #1D2939;
+    transition: color 0.2s;
+}
+.agent:hover .agent-name { color: #1890FF; }
+.tip {
+    opacity: 0; visibility: hidden; pointer-events: none;
+    position: absolute; bottom: 2px; left: 50%;
+    transform: translateX(-50%);
+    background: #1D2939; color: #fff; font-size: 11px;
+    padding: 5px 12px; border-radius: 8px; white-space: nowrap;
+    transition: opacity 0.18s;
+}
+.tip::before {
+    content: ''; position: absolute; top: -5px; left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-bottom-color: #1D2939; border-top: 0;
+}
+.agent:hover .tip { opacity: 1; visibility: visible; }
+</style>
+</head>
+<body>
+
+<div class="agent" onclick="go('analytics')">
+  <svg width="88" height="98" viewBox="0 0 36 40" fill="none">
+    <rect x="6" y="10" width="24" height="18" rx="5" fill="#378ADD"/>
+    <circle cx="13" cy="18" r="3" fill="white"/>
+    <circle cx="23" cy="18" r="3" fill="white"/>
+    <circle cx="13" cy="18" r="1.5" fill="#1a5fa8"/>
+    <circle cx="23" cy="18" r="1.5" fill="#1a5fa8"/>
+    <rect x="14" y="22" width="8" height="2" rx="1" fill="white"/>
+    <rect x="16" y="4" width="4" height="7" rx="2" fill="#378ADD"/>
+    <circle cx="18" cy="4" r="1.5" fill="#1a5fa8"/>
+    <rect x="2" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
+    <rect x="30" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
+    <rect x="8" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
+    <rect x="22" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
+  </svg>
+  <span class="agent-name">Analytics</span>
+  <div class="tip">GMV, Take Rate, Cias Aéreas, Destinos e Clientes</div>
+</div>
+
+<div class="agent" onclick="go('sourcing')">
+  <svg width="88" height="98" viewBox="0 0 36 40" fill="none">
+    <rect x="6" y="10" width="24" height="18" rx="5" fill="#1D9E75"/>
+    <circle cx="13" cy="18" r="3" fill="white"/>
+    <circle cx="23" cy="18" r="3" fill="white"/>
+    <circle cx="13" cy="18" r="1.5" fill="#0a6e50"/>
+    <circle cx="23" cy="18" r="1.5" fill="#0a6e50"/>
+    <path d="M13 23 L18 21 L23 23" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <rect x="16" y="4" width="4" height="7" rx="2" fill="#1D9E75"/>
+    <circle cx="18" cy="4" r="1.5" fill="#0a6e50"/>
+    <rect x="2" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
+    <rect x="30" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
+    <rect x="8" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
+    <rect x="22" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
+  </svg>
+  <span class="agent-name">Sourcing Aéreo</span>
+  <div class="tip">Painel de controle do time de sourcing</div>
+</div>
+
+<div class="agent" onclick="go('mapa')">
+  <svg width="88" height="98" viewBox="0 0 36 40" fill="none">
+    <rect x="6" y="10" width="24" height="18" rx="5" fill="#BA7517"/>
+    <circle cx="13" cy="18" r="3" fill="white"/>
+    <circle cx="23" cy="18" r="3" fill="white"/>
+    <circle cx="13" cy="18" r="1.5" fill="#7a4c0a"/>
+    <circle cx="23" cy="18" r="1.5" fill="#7a4c0a"/>
+    <circle cx="18" cy="22" r="2" stroke="white" stroke-width="1.2" fill="none"/>
+    <line x1="18" y1="20" x2="18" y2="18" stroke="white" stroke-width="1.2"/>
+    <rect x="16" y="4" width="4" height="7" rx="2" fill="#BA7517"/>
+    <circle cx="18" cy="4" r="1.5" fill="#7a4c0a"/>
+    <rect x="2" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
+    <rect x="30" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
+    <rect x="8" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
+    <rect x="22" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
+  </svg>
+  <span class="agent-name">Mapa Cias Aéreas</span>
+  <div class="tip">Mapeamento visual dos acordos aéreos</div>
+</div>
+
+<script>
+function go(nav) {
+    try { window.top.location.search = '?nav=' + nav; return; } catch(e) {}
+    try { window.parent.location.search = '?nav=' + nav; return; } catch(e) {}
+    window.location.search = '?nav=' + nav;
+}
+</script>
+</body>
+</html>
+""", height=240)
 
 elif secao == "📊  GMV":
     tab_geral, tab_latam, tab_azul, tab_gol, tab_amadeus = st.tabs([

@@ -1722,6 +1722,15 @@ with st.sidebar:
 
     st.markdown("<hr style='border-color:#E8ECF0;margin:16px 0;'>", unsafe_allow_html=True)
 
+    # ── Voltar ao início ──
+    if st.session_state.get("sel_grupo") is not None:
+        if st.button("🏠 Início", use_container_width=True, key="btn_home_sidebar"):
+            for _k in ["sel_grupo", "sel_secao"]:
+                if _k in st.session_state:
+                    del st.session_state[_k]
+            st.rerun()
+        st.markdown("<hr style='border-color:#E8ECF0;margin:16px 0;'>", unsafe_allow_html=True)
+
     # ── Moeda ──
     st.markdown("<p style='font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#8C9BAB;margin-bottom:6px;'>Moeda</p>", unsafe_allow_html=True)
     _moeda_sel = st.radio(
@@ -1750,6 +1759,7 @@ with st.sidebar:
         "🔍  Análises":   [],
         "📝  Anotações":  [],
         "🤝  CRM Aéreo":  [],
+        "🛫  Sourcing Aéreo": [],
     }
     st.markdown("<p style='font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#8C9BAB;margin-bottom:6px;'>Grupo</p>", unsafe_allow_html=True)
     grupo = st.selectbox("", list(GRUPOS.keys()), index=None, placeholder="Selecione...", label_visibility="collapsed", key="sel_grupo")
@@ -4582,17 +4592,58 @@ def _analises_query(pergunta: str, i_str: str, f_str: str) -> dict:
 # ══════════════════════════════════════════════════════════════════════════════
 if secao is None:
     st.markdown("""
-        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;
-                    height:60vh;gap:16px;text-align:center;">
-            <span style="font-size:3rem;">✈️</span>
-            <p style="font-size:1.4rem;font-weight:700;color:#1D2939;margin:0;">
-                Bem-vindo ao Onfly Dashboard - Sourcing Aéreas
-            </p>
-            <p style="font-size:0.95rem;color:#6B7280;margin:0;">
-                Selecione um grupo no menu à esquerda para começar.
-            </p>
-        </div>
+    <style>
+    .home-wrap {
+        display: flex; flex-direction: column; align-items: center;
+        padding: 48px 16px 32px; gap: 8px; text-align: center;
+    }
+    .home-titulo { font-size: 2rem; font-weight: 800; color: #1D2939; margin: 0; }
+    .home-sub { font-size: 1rem; color: #6B7280; margin: 4px 0 40px; }
+    .app-card {
+        background: #FFFFFF; border-radius: 20px; padding: 40px 28px 28px;
+        text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        border: 2px solid #E8ECF0; transition: border-color .2s;
+        margin-bottom: 12px; cursor: default;
+    }
+    .app-card:hover { border-color: #1890FF; }
+    .app-card-icon { font-size: 3.5rem; display: block; margin-bottom: 16px; }
+    .app-card-title { font-size: 1.25rem; font-weight: 700; color: #1D2939; margin: 0 0 8px; }
+    .app-card-desc { font-size: 0.88rem; color: #6B7280; line-height: 1.5; margin: 0; }
+    @media (max-width: 600px) {
+        .home-titulo { font-size: 1.5rem; }
+        .app-card { padding: 32px 20px 20px; }
+    }
+    </style>
+    <div class="home-wrap">
+        <p class="home-titulo">Onfly Dashboard</p>
+        <p class="home-sub">Selecione o módulo que deseja acessar</p>
+    </div>
     """, unsafe_allow_html=True)
+
+    col1, col2 = st.columns(2, gap="large")
+    with col1:
+        st.markdown("""
+        <div class="app-card">
+            <span class="app-card-icon">📊</span>
+            <p class="app-card-title">Analytics</p>
+            <p class="app-card-desc">GMV, Take Rate, Cias Aéreas, Destinos, Clientes e análises de viagens corporativas.</p>
+        </div>
+        """, unsafe_allow_html=True)
+        if st.button("Acessar Analytics →", key="btn_home_analytics", use_container_width=True, type="primary"):
+            st.session_state.sel_grupo = "📊  Resultados"
+            st.session_state.sel_secao = "📊  GMV"
+            st.rerun()
+    with col2:
+        st.markdown("""
+        <div class="app-card">
+            <span class="app-card-icon">✈️</span>
+            <p class="app-card-title">Sourcing Aéreo</p>
+            <p class="app-card-desc">Painel de controle e acompanhamento do time de sourcing aéreo.</p>
+        </div>
+        """, unsafe_allow_html=True)
+        if st.button("Acessar Sourcing →", key="btn_home_sourcing", use_container_width=True):
+            st.session_state.sel_grupo = "🛫  Sourcing Aéreo"
+            st.rerun()
 
 elif secao == "📊  GMV":
     tab_geral, tab_latam, tab_azul, tab_gol, tab_amadeus = st.tabs([
@@ -7662,3 +7713,13 @@ elif secao == "🔍  Buscas & Conversão":
             df_show[["Empresa", "Buscas", "Emissões", "Conversão (%)", "GMV"]],
             use_container_width=True, hide_index=True, height=700,
         )
+
+elif secao == "🛫  Sourcing Aéreo":
+    import streamlit.components.v1 as components
+    from pathlib import Path
+    _sourcing_path = Path(__file__).parent / "painel_sourcing.html"
+    if _sourcing_path.exists():
+        _sourcing_html = _sourcing_path.read_text(encoding="utf-8")
+        components.html(_sourcing_html, height=900, scrolling=True)
+    else:
+        st.error("Arquivo painel_sourcing.html não encontrado. Certifique-se de que ele está na mesma pasta do app.py.")

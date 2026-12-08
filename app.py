@@ -4653,127 +4653,97 @@ if secao is None:
     <div class="hub-brand-tag">Central de Agentes</div>
     """, unsafe_allow_html=True)
 
-    # CSS: columns ficam position:relative, botão vira overlay invisível, hover via :has()
     st.markdown("""
     <style>
-    /* ── Robôs Home ─────────────────────────────────────────────── */
-    .agent-visual {
-        display: flex; flex-direction: column; align-items: center;
-        padding: 24px 0 48px; position: relative; cursor: pointer;
+    .agent-link {
+        text-decoration: none; display: flex; flex-direction: column;
+        align-items: center; padding: 24px 20px 44px; position: relative;
+        cursor: pointer; user-select: none;
         font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
     }
-    .agent-svg { transition: transform 0.22s ease; }
-    .agent-label {
+    .agent-link svg { transition: transform 0.22s ease; }
+    .agent-link:hover svg { transform: translateY(-10px) scale(1.1); }
+    .agent-link-name {
         font-size: 15px; font-weight: 700; color: #1D2939;
-        margin-top: 12px; text-align: center;
-        transition: color 0.2s;
+        margin-top: 12px; text-align: center; transition: color 0.2s;
     }
-    .agent-tip {
+    .agent-link:hover .agent-link-name { color: #1890FF; }
+    .agent-link-tip {
         opacity: 0; visibility: hidden; pointer-events: none;
-        position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+        position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
         background: #1D2939; color: white; font-size: 11px;
         padding: 5px 12px; border-radius: 8px; white-space: nowrap;
         transition: opacity 0.18s;
     }
-    .agent-tip::before {
-        content: ''; position: absolute; top: -5px; left: 50%;
-        transform: translateX(-50%);
-        border: 5px solid transparent; border-bottom-color: #1D2939; border-top: 0;
+    .agent-link-tip::before {
+        content:''; position: absolute; top:-5px; left:50%; transform:translateX(-50%);
+        border:5px solid transparent; border-bottom-color:#1D2939; border-top:0;
     }
-    /* Coluna precisa ser relative para o overlay */
-    div[data-testid="column"] { position: relative !important; }
-    /* Botão vira overlay transparente cobrindo a coluna inteira */
-    div[data-testid="stButton"] {
-        position: absolute !important; inset: 0 !important;
-        z-index: 10 !important; margin: 0 !important; padding: 0 !important;
-    }
-    div[data-testid="stButton"] > button {
-        width: 100% !important; height: 100% !important;
-        background: transparent !important; border: none !important;
-        color: transparent !important; cursor: pointer !important;
-        padding: 0 !important; border-radius: 0 !important;
-        box-shadow: none !important; min-height: unset !important;
-    }
-    div[data-testid="stButton"] > button:hover,
-    div[data-testid="stButton"] > button:focus,
-    div[data-testid="stButton"] > button:active,
-    div[data-testid="stButton"] > button:focus-visible {
-        background: transparent !important; border: none !important;
-        box-shadow: none !important; outline: none !important;
-    }
-    /* Hover no botão → efeitos no robô via :has() */
-    div[data-testid="column"]:has(button:hover) .agent-svg {
-        transform: translateY(-10px) scale(1.1);
-    }
-    div[data-testid="column"]:has(button:hover) .agent-label { color: #1890FF !important; }
-    div[data-testid="column"]:has(button:hover) .agent-tip {
-        opacity: 1 !important; visibility: visible !important;
-    }
+    .agent-link:hover .agent-link-tip { opacity: 1; visibility: visible; }
+    .hub-agents { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
     </style>
+    <div class="hub-agents">
+
+      <a class="agent-link" href="?nav=analytics">
+        <svg width="88" height="98" viewBox="0 0 36 40" fill="none">
+          <rect x="6" y="10" width="24" height="18" rx="5" fill="#378ADD"/>
+          <circle cx="13" cy="18" r="3" fill="white"/>
+          <circle cx="23" cy="18" r="3" fill="white"/>
+          <circle cx="13" cy="18" r="1.5" fill="#1a5fa8"/>
+          <circle cx="23" cy="18" r="1.5" fill="#1a5fa8"/>
+          <rect x="14" y="22" width="8" height="2" rx="1" fill="white"/>
+          <rect x="16" y="4" width="4" height="7" rx="2" fill="#378ADD"/>
+          <circle cx="18" cy="4" r="1.5" fill="#1a5fa8"/>
+          <rect x="2" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
+          <rect x="30" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
+          <rect x="8" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
+          <rect x="22" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
+        </svg>
+        <span class="agent-link-name">Analytics</span>
+        <div class="agent-link-tip">GMV, Take Rate, Cias Aéreas, Destinos e Clientes</div>
+      </a>
+
+      <a class="agent-link" href="?nav=sourcing">
+        <svg width="88" height="98" viewBox="0 0 36 40" fill="none">
+          <rect x="6" y="10" width="24" height="18" rx="5" fill="#1D9E75"/>
+          <circle cx="13" cy="18" r="3" fill="white"/>
+          <circle cx="23" cy="18" r="3" fill="white"/>
+          <circle cx="13" cy="18" r="1.5" fill="#0a6e50"/>
+          <circle cx="23" cy="18" r="1.5" fill="#0a6e50"/>
+          <path d="M13 23 L18 21 L23 23" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <rect x="16" y="4" width="4" height="7" rx="2" fill="#1D9E75"/>
+          <circle cx="18" cy="4" r="1.5" fill="#0a6e50"/>
+          <rect x="2" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
+          <rect x="30" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
+          <rect x="8" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
+          <rect x="22" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
+        </svg>
+        <span class="agent-link-name">Sourcing Aéreo</span>
+        <div class="agent-link-tip">Painel de controle do time de sourcing</div>
+      </a>
+
+      <a class="agent-link" href="?nav=mapa">
+        <svg width="88" height="98" viewBox="0 0 36 40" fill="none">
+          <rect x="6" y="10" width="24" height="18" rx="5" fill="#BA7517"/>
+          <circle cx="13" cy="18" r="3" fill="white"/>
+          <circle cx="23" cy="18" r="3" fill="white"/>
+          <circle cx="13" cy="18" r="1.5" fill="#7a4c0a"/>
+          <circle cx="23" cy="18" r="1.5" fill="#7a4c0a"/>
+          <circle cx="18" cy="22" r="2" stroke="white" stroke-width="1.2" fill="none"/>
+          <line x1="18" y1="20" x2="18" y2="18" stroke="white" stroke-width="1.2"/>
+          <rect x="16" y="4" width="4" height="7" rx="2" fill="#BA7517"/>
+          <circle cx="18" cy="4" r="1.5" fill="#7a4c0a"/>
+          <rect x="2" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
+          <rect x="30" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
+          <rect x="8" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
+          <rect x="22" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
+        </svg>
+        <span class="agent-link-name">Mapa Cias Aéreas</span>
+        <div class="agent-link-tip">Mapeamento visual dos acordos aéreos</div>
+      </a>
+
+    </div>
     """, unsafe_allow_html=True)
-
-    _SVG_ANALYTICS = """<svg class="agent-svg" width="88" height="98" viewBox="0 0 36 40" fill="none">
-      <rect x="6" y="10" width="24" height="18" rx="5" fill="#378ADD"/>
-      <circle cx="13" cy="18" r="3" fill="white"/><circle cx="23" cy="18" r="3" fill="white"/>
-      <circle cx="13" cy="18" r="1.5" fill="#1a5fa8"/><circle cx="23" cy="18" r="1.5" fill="#1a5fa8"/>
-      <rect x="14" y="22" width="8" height="2" rx="1" fill="white"/>
-      <rect x="16" y="4" width="4" height="7" rx="2" fill="#378ADD"/>
-      <circle cx="18" cy="4" r="1.5" fill="#1a5fa8"/>
-      <rect x="2" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
-      <rect x="30" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
-      <rect x="8" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
-      <rect x="22" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
-    </svg>"""
-
-    _SVG_SOURCING = """<svg class="agent-svg" width="88" height="98" viewBox="0 0 36 40" fill="none">
-      <rect x="6" y="10" width="24" height="18" rx="5" fill="#1D9E75"/>
-      <circle cx="13" cy="18" r="3" fill="white"/><circle cx="23" cy="18" r="3" fill="white"/>
-      <circle cx="13" cy="18" r="1.5" fill="#0a6e50"/><circle cx="23" cy="18" r="1.5" fill="#0a6e50"/>
-      <path d="M13 23 L18 21 L23 23" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-      <rect x="16" y="4" width="4" height="7" rx="2" fill="#1D9E75"/>
-      <circle cx="18" cy="4" r="1.5" fill="#0a6e50"/>
-      <rect x="2" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
-      <rect x="30" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
-      <rect x="8" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
-      <rect x="22" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
-    </svg>"""
-
-    _SVG_MAPA = """<svg class="agent-svg" width="88" height="98" viewBox="0 0 36 40" fill="none">
-      <rect x="6" y="10" width="24" height="18" rx="5" fill="#BA7517"/>
-      <circle cx="13" cy="18" r="3" fill="white"/><circle cx="23" cy="18" r="3" fill="white"/>
-      <circle cx="13" cy="18" r="1.5" fill="#7a4c0a"/><circle cx="23" cy="18" r="1.5" fill="#7a4c0a"/>
-      <circle cx="18" cy="22" r="2" stroke="white" stroke-width="1.2" fill="none"/>
-      <line x1="18" y1="20" x2="18" y2="18" stroke="white" stroke-width="1.2"/>
-      <rect x="16" y="4" width="4" height="7" rx="2" fill="#BA7517"/>
-      <circle cx="18" cy="4" r="1.5" fill="#7a4c0a"/>
-      <rect x="2" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
-      <rect x="30" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
-      <rect x="8" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
-      <rect x="22" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
-    </svg>"""
-
-    _c1, _c2, _c3 = st.columns(3, gap="large")
-    with _c1:
-        st.markdown(f"""<div class="agent-visual">
-            {_SVG_ANALYTICS}
-            <span class="agent-label">Analytics</span>
-            <div class="agent-tip">GMV, Take Rate, Cias Aéreas, Destinos e Clientes</div>
-        </div>""", unsafe_allow_html=True)
-        st.button("Analytics", key="btn_home_a", on_click=_nav_analytics, use_container_width=True)
-    with _c2:
-        st.markdown(f"""<div class="agent-visual">
-            {_SVG_SOURCING}
-            <span class="agent-label">Sourcing Aéreo</span>
-            <div class="agent-tip">Painel de controle do time de sourcing</div>
-        </div>""", unsafe_allow_html=True)
-        st.button("Sourcing", key="btn_home_s", on_click=_nav_sourcing, use_container_width=True)
-    with _c3:
-        st.markdown(f"""<div class="agent-visual">
-            {_SVG_MAPA}
-            <span class="agent-label">Mapa Cias Aéreas</span>
-            <div class="agent-tip">Mapeamento visual dos acordos aéreos</div>
-        </div>""", unsafe_allow_html=True)
-        st.button("Mapa", key="btn_home_m", on_click=_nav_mapa, use_container_width=True)
 
 elif secao == "📊  GMV":
     tab_geral, tab_latam, tab_azul, tab_gol, tab_amadeus = st.tabs([

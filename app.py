@@ -222,6 +222,10 @@ st.set_page_config(
 
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = False
+if "currency" not in st.session_state:
+    st.session_state.currency = "BRL"
+if "usd_rate" not in st.session_state:
+    st.session_state.usd_rate = 5.60
 
 # ─── CSS global ───────────────────────────────────────────────────────────────
 st.markdown("""
@@ -480,6 +484,10 @@ _components.html("""
 
 # ─── Helpers ──────────────────────────────────────────────────────────────────
 def brl(valor: float) -> str:
+    if st.session_state.get("currency") == "USD":
+        rate = float(st.session_state.get("usd_rate", 5.60))
+        usd = valor / rate if rate else valor
+        return f"US$ {usd:,.2f}"
     return f"R$ {valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 def _gerar_excel_top15(df: pd.DataFrame, cia_nome: str, periodo: str) -> bytes:
@@ -1712,6 +1720,26 @@ with st.sidebar:
             </div>
         """, unsafe_allow_html=True)
 
+    st.markdown("<hr style='border-color:#E8ECF0;margin:16px 0;'>", unsafe_allow_html=True)
+
+    # ── Moeda ──
+    st.markdown("<p style='font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#8C9BAB;margin-bottom:6px;'>Moeda</p>", unsafe_allow_html=True)
+    _moeda_sel = st.radio(
+        "", ["🇧🇷 BRL", "🇺🇸 USD"],
+        horizontal=True,
+        label_visibility="collapsed",
+        index=1 if st.session_state.currency == "USD" else 0,
+        key="moeda_radio",
+    )
+    st.session_state.currency = "USD" if "USD" in _moeda_sel else "BRL"
+    if st.session_state.currency == "USD":
+        st.session_state.usd_rate = st.number_input(
+            "Taxa R$/US$",
+            value=float(st.session_state.usd_rate),
+            min_value=1.0,
+            step=0.05,
+            format="%.2f",
+        )
     st.markdown("<hr style='border-color:#E8ECF0;margin:16px 0;'>", unsafe_allow_html=True)
 
     # ── Categoria ──

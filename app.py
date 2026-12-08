@@ -1715,6 +1715,18 @@ def _nav_home():
         if _k in st.session_state:
             del st.session_state[_k]
 
+# ── Navegação via query params (robôs clicáveis) ─────────────────────────────
+_nav_qp = st.query_params.get("nav", "")
+if _nav_qp:
+    st.query_params.clear()
+    if _nav_qp == "analytics":
+        _nav_analytics()
+    elif _nav_qp == "sourcing":
+        _nav_sourcing()
+    elif _nav_qp == "mapa":
+        _nav_mapa()
+    st.rerun()
+
 
 # ─── Sidebar ──────────────────────────────────────────────────────────────────
 with st.sidebar:
@@ -4636,85 +4648,98 @@ if secao is None:
         box-shadow: 0 12px 40px rgba(24,100,255,0.13);
         border-color: #1890FF;
     }
-    .hub-card-icon { display: flex; justify-content: center; margin-bottom: 16px; }
-    .hub-card-name { font-size: 1.05rem; font-weight: 700; color: #1D2939; margin: 0 0 6px; }
-    .hub-card-desc { font-size: 0.78rem; color: #94A3B8; line-height: 1.6; margin: 0; }
     </style>
     <div class="hub-brand-name">onfly</div>
     <div class="hub-brand-tag">Central de Agentes</div>
+
+    <div style="display:flex;justify-content:center;gap:64px;padding:48px 0 24px;flex-wrap:wrap;">
+
+      <div class="agent-wrap" onclick="window.location.search='?nav=analytics'">
+        <svg width="80" height="90" viewBox="0 0 36 40" fill="none">
+          <rect x="6" y="10" width="24" height="18" rx="5" fill="#378ADD"/>
+          <circle cx="13" cy="18" r="3" fill="white"/>
+          <circle cx="23" cy="18" r="3" fill="white"/>
+          <circle cx="13" cy="18" r="1.5" fill="#1a5fa8"/>
+          <circle cx="23" cy="18" r="1.5" fill="#1a5fa8"/>
+          <rect x="14" y="22" width="8" height="2" rx="1" fill="white"/>
+          <rect x="16" y="4" width="4" height="7" rx="2" fill="#378ADD"/>
+          <circle cx="18" cy="4" r="1.5" fill="#1a5fa8"/>
+          <rect x="2" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
+          <rect x="30" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
+          <rect x="8" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
+          <rect x="22" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
+        </svg>
+        <span class="agent-name">Analytics</span>
+        <div class="agent-tooltip">GMV, Take Rate, Cias Aéreas, Destinos e Clientes</div>
+      </div>
+
+      <div class="agent-wrap" onclick="window.location.search='?nav=sourcing'">
+        <svg width="80" height="90" viewBox="0 0 36 40" fill="none">
+          <rect x="6" y="10" width="24" height="18" rx="5" fill="#1D9E75"/>
+          <circle cx="13" cy="18" r="3" fill="white"/>
+          <circle cx="23" cy="18" r="3" fill="white"/>
+          <circle cx="13" cy="18" r="1.5" fill="#0a6e50"/>
+          <circle cx="23" cy="18" r="1.5" fill="#0a6e50"/>
+          <path d="M13 23 L18 21 L23 23" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <rect x="16" y="4" width="4" height="7" rx="2" fill="#1D9E75"/>
+          <circle cx="18" cy="4" r="1.5" fill="#0a6e50"/>
+          <rect x="2" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
+          <rect x="30" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
+          <rect x="8" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
+          <rect x="22" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
+        </svg>
+        <span class="agent-name">Sourcing Aéreo</span>
+        <div class="agent-tooltip">Painel de controle do time de sourcing</div>
+      </div>
+
+      <div class="agent-wrap" onclick="window.location.search='?nav=mapa'">
+        <svg width="80" height="90" viewBox="0 0 36 40" fill="none">
+          <rect x="6" y="10" width="24" height="18" rx="5" fill="#BA7517"/>
+          <circle cx="13" cy="18" r="3" fill="white"/>
+          <circle cx="23" cy="18" r="3" fill="white"/>
+          <circle cx="13" cy="18" r="1.5" fill="#7a4c0a"/>
+          <circle cx="23" cy="18" r="1.5" fill="#7a4c0a"/>
+          <circle cx="18" cy="22" r="2" stroke="white" stroke-width="1.2" fill="none"/>
+          <line x1="18" y1="20" x2="18" y2="18" stroke="white" stroke-width="1.2"/>
+          <rect x="16" y="4" width="4" height="7" rx="2" fill="#BA7517"/>
+          <circle cx="18" cy="4" r="1.5" fill="#7a4c0a"/>
+          <rect x="2" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
+          <rect x="30" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
+          <rect x="8" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
+          <rect x="22" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
+        </svg>
+        <span class="agent-name">Mapa Cias Aéreas</span>
+        <div class="agent-tooltip">Mapeamento visual dos acordos aéreos</div>
+      </div>
+
+    </div>
+
+    <style>
+    .agent-wrap {
+        display: inline-flex; flex-direction: column; align-items: center;
+        cursor: pointer; position: relative; padding: 12px 20px 40px; user-select: none;
+    }
+    .agent-wrap svg { transition: transform 0.2s ease; }
+    .agent-wrap:hover svg { transform: translateY(-8px) scale(1.08); }
+    .agent-name {
+        font-size: 0.95rem; font-weight: 700; color: #1D2939;
+        margin-top: 10px; transition: color 0.2s;
+    }
+    .agent-wrap:hover .agent-name { color: #1890FF; }
+    .agent-tooltip {
+        opacity: 0; visibility: hidden; pointer-events: none;
+        position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+        background: #1D2939; color: white; font-size: 0.72rem;
+        padding: 5px 12px; border-radius: 8px; white-space: nowrap;
+        transition: opacity 0.18s ease;
+    }
+    .agent-tooltip::before {
+        content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+        border: 5px solid transparent; border-bottom-color: #1D2939; border-top: 0;
+    }
+    .agent-wrap:hover .agent-tooltip { opacity: 1; visibility: visible; }
+    </style>
     """, unsafe_allow_html=True)
-
-    _ROBOT_ANALYTICS = """
-    <svg width="64" height="72" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="6" y="10" width="24" height="18" rx="5" fill="#378ADD"/>
-      <circle cx="13" cy="18" r="3" fill="white"/>
-      <circle cx="23" cy="18" r="3" fill="white"/>
-      <circle cx="13" cy="18" r="1.5" fill="#1a5fa8"/>
-      <circle cx="23" cy="18" r="1.5" fill="#1a5fa8"/>
-      <rect x="14" y="22" width="8" height="2" rx="1" fill="white"/>
-      <rect x="16" y="4" width="4" height="7" rx="2" fill="#378ADD"/>
-      <circle cx="18" cy="4" r="1.5" fill="#1a5fa8"/>
-      <rect x="2" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
-      <rect x="30" y="14" width="4" height="10" rx="2" fill="#378ADD"/>
-      <rect x="8" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
-      <rect x="22" y="28" width="6" height="8" rx="2" fill="#378ADD"/>
-    </svg>"""
-
-    _ROBOT_SOURCING = """
-    <svg width="64" height="72" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="6" y="10" width="24" height="18" rx="5" fill="#1D9E75"/>
-      <circle cx="13" cy="18" r="3" fill="white"/>
-      <circle cx="23" cy="18" r="3" fill="white"/>
-      <circle cx="13" cy="18" r="1.5" fill="#0a6e50"/>
-      <circle cx="23" cy="18" r="1.5" fill="#0a6e50"/>
-      <path d="M13 23 L18 21 L23 23" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-      <rect x="16" y="4" width="4" height="7" rx="2" fill="#1D9E75"/>
-      <circle cx="18" cy="4" r="1.5" fill="#0a6e50"/>
-      <rect x="2" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
-      <rect x="30" y="14" width="4" height="10" rx="2" fill="#1D9E75"/>
-      <rect x="8" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
-      <rect x="22" y="28" width="6" height="8" rx="2" fill="#1D9E75"/>
-    </svg>"""
-
-    _ROBOT_MAPA = """
-    <svg width="64" height="72" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="6" y="10" width="24" height="18" rx="5" fill="#BA7517"/>
-      <circle cx="13" cy="18" r="3" fill="white"/>
-      <circle cx="23" cy="18" r="3" fill="white"/>
-      <circle cx="13" cy="18" r="1.5" fill="#7a4c0a"/>
-      <circle cx="23" cy="18" r="1.5" fill="#7a4c0a"/>
-      <circle cx="18" cy="22" r="2" stroke="white" stroke-width="1.2" fill="none"/>
-      <line x1="18" y1="20" x2="18" y2="18" stroke="white" stroke-width="1.2"/>
-      <rect x="16" y="4" width="4" height="7" rx="2" fill="#BA7517"/>
-      <circle cx="18" cy="4" r="1.5" fill="#7a4c0a"/>
-      <rect x="2" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
-      <rect x="30" y="14" width="4" height="10" rx="2" fill="#BA7517"/>
-      <rect x="8" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
-      <rect x="22" y="28" width="6" height="8" rx="2" fill="#BA7517"/>
-    </svg>"""
-
-    _c1, _c2, _c3 = st.columns(3, gap="large")
-    with _c1:
-        st.markdown(f"""<div class="hub-card">
-            <div class="hub-card-icon">{_ROBOT_ANALYTICS}</div>
-            <p class="hub-card-name">Analytics</p>
-            <p class="hub-card-desc">GMV, Take Rate, Cias Aéreas, Destinos e Clientes</p>
-        </div>""", unsafe_allow_html=True)
-        st.button("Abrir Analytics", key="btn_home_analytics", use_container_width=True, type="primary", on_click=_nav_analytics)
-    with _c2:
-        st.markdown(f"""<div class="hub-card">
-            <div class="hub-card-icon">{_ROBOT_SOURCING}</div>
-            <p class="hub-card-name">Sourcing Aéreo</p>
-            <p class="hub-card-desc">Painel de controle do time de sourcing</p>
-        </div>""", unsafe_allow_html=True)
-        st.button("Abrir Sourcing", key="btn_home_sourcing", use_container_width=True, on_click=_nav_sourcing)
-    with _c3:
-        st.markdown(f"""<div class="hub-card">
-            <div class="hub-card-icon">{_ROBOT_MAPA}</div>
-            <p class="hub-card-name">Mapa Cias Aéreas</p>
-            <p class="hub-card-desc">Mapeamento visual dos acordos aéreos</p>
-        </div>""", unsafe_allow_html=True)
-        st.button("Abrir Mapa", key="btn_home_mapa", use_container_width=True, on_click=_nav_mapa)
 
 elif secao == "📊  GMV":
     tab_geral, tab_latam, tab_azul, tab_gol, tab_amadeus = st.tabs([

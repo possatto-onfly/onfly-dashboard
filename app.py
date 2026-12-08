@@ -7821,15 +7821,29 @@ elif secao == "🛫  Sourcing Aéreo":
     <style>
     [data-testid="stSidebar"]        { display: none !important; }
     [data-testid="collapsedControl"] { display: none !important; }
-    .block-container { padding: 0.5rem 1rem 0 !important; max-width: 100% !important; }
+    .block-container { padding: 0 !important; max-width: 100% !important; }
+    header[data-testid="stHeader"] { display: none !important; }
+    div[data-testid="stButton"] {
+        position: fixed !important; bottom: 24px !important; right: 24px !important;
+        z-index: 9999 !important; margin: 0 !important;
+    }
+    div[data-testid="stButton"] > button {
+        background: white !important; border: 1px solid #E2E8F0 !important;
+        border-radius: 24px !important; padding: 8px 20px !important;
+        font-size: 13px !important; font-weight: 600 !important; color: #475569 !important;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.10) !important; cursor: pointer !important;
+    }
+    div[data-testid="stButton"] > button:hover {
+        border-color: #1890FF !important; color: #1890FF !important;
+        box-shadow: 0 4px 16px rgba(24,144,255,0.18) !important;
+        background: #F0F7FF !important;
+    }
     </style>
     """, unsafe_allow_html=True)
-    _back_col, _ = st.columns([1, 8])
-    with _back_col:
-        st.button("← Início", key="btn_back_sourcing", on_click=_nav_home)
+    st.button("← Início", key="btn_back_sourcing", on_click=_nav_home)
     _sourcing_path = Path(__file__).parent / "painel_sourcing.html"
     if _sourcing_path.exists():
-        components.html(_sourcing_path.read_text(encoding="utf-8"), height=880, scrolling=True)
+        components.html(_sourcing_path.read_text(encoding="utf-8"), height=960, scrolling=True)
     else:
         st.error("Arquivo painel_sourcing.html não encontrado.")
 
@@ -7840,14 +7854,28 @@ elif secao == "🗺️  Mapa Cias Aéreas":
     <style>
     [data-testid="stSidebar"]        { display: none !important; }
     [data-testid="collapsedControl"] { display: none !important; }
-    .block-container { padding: 0.5rem 1rem 0 !important; max-width: 100% !important; }
+    .block-container { padding: 0 !important; max-width: 100% !important; }
+    header[data-testid="stHeader"] { display: none !important; }
+    div[data-testid="stButton"] {
+        position: fixed !important; bottom: 24px !important; right: 24px !important;
+        z-index: 9999 !important; margin: 0 !important;
+    }
+    div[data-testid="stButton"] > button {
+        background: white !important; border: 1px solid #E2E8F0 !important;
+        border-radius: 24px !important; padding: 8px 20px !important;
+        font-size: 13px !important; font-weight: 600 !important; color: #475569 !important;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.10) !important; cursor: pointer !important;
+    }
+    div[data-testid="stButton"] > button:hover {
+        border-color: #1890FF !important; color: #1890FF !important;
+        box-shadow: 0 4px 16px rgba(24,144,255,0.18) !important;
+        background: #F0F7FF !important;
+    }
     </style>
     """, unsafe_allow_html=True)
-    _back_col, _ = st.columns([1, 8])
-    with _back_col:
-        st.button("← Início", key="btn_back_mapa", on_click=_nav_home)
+    st.button("← Início", key="btn_back_mapa", on_click=_nav_home)
     _mapa_path = Path(__file__).parent / "mapa_cias_aereas.html"
     if _mapa_path.exists():
-        components.html(_mapa_path.read_text(encoding="utf-8"), height=880, scrolling=True)
+        components.html(_mapa_path.read_text(encoding="utf-8"), height=960, scrolling=True)
     else:
         st.error("Arquivo mapa_cias_aereas.html não encontrado.")

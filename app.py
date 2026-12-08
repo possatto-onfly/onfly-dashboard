@@ -4607,61 +4607,96 @@ def _analises_query(pergunta: str, i_str: str, f_str: str) -> dict:
 if secao is None:
     st.markdown("""
     <style>
-    .home-wrap {
-        display: flex; flex-direction: column; align-items: center;
-        padding: 48px 16px 32px; gap: 8px; text-align: center;
+    /* ── Home: esconde sidebar e expande container ── */
+    [data-testid="stSidebar"]      { display: none !important; }
+    [data-testid="collapsedControl"] { display: none !important; }
+    .block-container { padding: 0 !important; max-width: 100% !important; }
+    .stApp { background: linear-gradient(145deg, #E8F3FF 0%, #F5F8FF 55%, #EDF0FF 100%) !important; }
+
+    /* ── Hub layout ── */
+    .hub-outer {
+        min-height: 100vh;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        gap: 56px; padding: 64px 24px 48px;
     }
-    .home-titulo { font-size: 2rem; font-weight: 800; color: #1D2939; margin: 0; }
-    .home-sub { font-size: 1rem; color: #6B7280; margin: 4px 0 40px; }
-    .app-card {
-        background: #FFFFFF; border-radius: 20px; padding: 40px 28px 28px;
-        text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-        border: 2px solid #E8ECF0; transition: border-color .2s;
-        margin-bottom: 12px; cursor: default;
+    .hub-brand { text-align: center; }
+    .hub-brand-name {
+        font-size: 2.6rem; font-weight: 900; letter-spacing: -0.05em;
+        background: linear-gradient(135deg, #1890FF 0%, #0057CC 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text; margin: 0 0 6px;
     }
-    .app-card:hover { border-color: #1890FF; }
-    .app-card-icon { font-size: 3.5rem; display: block; margin-bottom: 16px; }
-    .app-card-title { font-size: 1.25rem; font-weight: 700; color: #1D2939; margin: 0 0 8px; }
-    .app-card-desc { font-size: 0.88rem; color: #6B7280; line-height: 1.5; margin: 0; }
-    @media (max-width: 600px) {
-        .home-titulo { font-size: 1.5rem; }
-        .app-card { padding: 32px 20px 20px; }
+    .hub-brand-tag {
+        font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
+        text-transform: uppercase; color: #94A3B8;
+    }
+
+    /* ── Cards grid ── */
+    .hub-grid {
+        display: flex; gap: 20px; flex-wrap: wrap;
+        justify-content: center; max-width: 860px; width: 100%;
+    }
+    .hub-card {
+        background: rgba(255,255,255,0.75);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-radius: 24px;
+        width: 240px;
+        padding: 44px 24px 28px;
+        text-align: center;
+        box-shadow: 0 2px 24px rgba(24,100,255,0.07), inset 0 0 0 1px rgba(255,255,255,0.9);
+        border: 1.5px solid rgba(200,218,255,0.6);
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .hub-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 48px rgba(24,100,255,0.14), inset 0 0 0 1.5px #1890FF;
+        border-color: #1890FF;
+    }
+    .hub-card-icon { font-size: 3.6rem; display: block; margin-bottom: 18px; }
+    .hub-card-name { font-size: 1.05rem; font-weight: 700; color: #1D2939; margin: 0 0 6px; }
+    .hub-card-desc { font-size: 0.78rem; color: #94A3B8; line-height: 1.6; margin: 0 0 20px; }
+
+    @media (max-width: 640px) {
+        .hub-card { width: 100%; max-width: 320px; padding: 36px 20px 24px; }
+        .hub-outer { gap: 36px; padding: 48px 16px 36px; }
+        .hub-brand-name { font-size: 2rem; }
     }
     </style>
-    <div class="home-wrap">
-        <p class="home-titulo">Onfly Dashboard</p>
-        <p class="home-sub">Selecione o módulo que deseja acessar</p>
+
+    <div class="hub-outer">
+        <div class="hub-brand">
+            <div class="hub-brand-name">onfly</div>
+            <div class="hub-brand-tag">Central de Agentes</div>
+        </div>
+        <div class="hub-grid">
+            <div class="hub-card">
+                <span class="hub-card-icon">📊</span>
+                <p class="hub-card-name">Analytics</p>
+                <p class="hub-card-desc">GMV, Take Rate, Cias Aéreas, Destinos e Clientes</p>
+            </div>
+            <div class="hub-card">
+                <span class="hub-card-icon">✈️</span>
+                <p class="hub-card-name">Sourcing Aéreo</p>
+                <p class="hub-card-desc">Painel de controle do time de sourcing</p>
+            </div>
+            <div class="hub-card">
+                <span class="hub-card-icon">🗺️</span>
+                <p class="hub-card-name">Mapa Cias Aéreas</p>
+                <p class="hub-card-desc">Mapeamento visual dos acordos aéreos</p>
+            </div>
+        </div>
     </div>
     """, unsafe_allow_html=True)
 
-    col1, col2, col3 = st.columns(3, gap="large")
-    with col1:
-        st.markdown("""
-        <div class="app-card">
-            <span class="app-card-icon">📊</span>
-            <p class="app-card-title">Analytics</p>
-            <p class="app-card-desc">GMV, Take Rate, Cias Aéreas, Destinos, Clientes e análises de viagens corporativas.</p>
-        </div>
-        """, unsafe_allow_html=True)
-        st.button("Acessar Analytics →", key="btn_home_analytics", use_container_width=True, type="primary", on_click=_nav_analytics)
-    with col2:
-        st.markdown("""
-        <div class="app-card">
-            <span class="app-card-icon">✈️</span>
-            <p class="app-card-title">Sourcing Aéreo</p>
-            <p class="app-card-desc">Painel de controle e acompanhamento do time de sourcing aéreo.</p>
-        </div>
-        """, unsafe_allow_html=True)
-        st.button("Acessar Sourcing →", key="btn_home_sourcing", use_container_width=True, on_click=_nav_sourcing)
-    with col3:
-        st.markdown("""
-        <div class="app-card">
-            <span class="app-card-icon">🗺️</span>
-            <p class="app-card-title">Mapa Cias Aéreas</p>
-            <p class="app-card-desc">Mapeamento visual dos acordos e presença das companhias aéreas.</p>
-        </div>
-        """, unsafe_allow_html=True)
-        st.button("Acessar Mapa →", key="btn_home_mapa", use_container_width=True, on_click=_nav_mapa)
+    _c1, _c2, _c3 = st.columns(3, gap="large")
+    with _c1:
+        st.button("Abrir Analytics", key="btn_home_analytics", use_container_width=True, type="primary", on_click=_nav_analytics)
+    with _c2:
+        st.button("Abrir Sourcing", key="btn_home_sourcing", use_container_width=True, on_click=_nav_sourcing)
+    with _c3:
+        st.button("Abrir Mapa", key="btn_home_mapa", use_container_width=True, on_click=_nav_mapa)
 
 elif secao == "📊  GMV":
     tab_geral, tab_latam, tab_azul, tab_gol, tab_amadeus = st.tabs([
@@ -7735,19 +7770,37 @@ elif secao == "🔍  Buscas & Conversão":
 elif secao == "🛫  Sourcing Aéreo":
     import streamlit.components.v1 as components
     from pathlib import Path
+    st.markdown("""
+    <style>
+    [data-testid="stSidebar"]        { display: none !important; }
+    [data-testid="collapsedControl"] { display: none !important; }
+    .block-container { padding: 0.5rem 1rem 0 !important; max-width: 100% !important; }
+    </style>
+    """, unsafe_allow_html=True)
+    _back_col, _ = st.columns([1, 8])
+    with _back_col:
+        st.button("← Início", key="btn_back_sourcing", on_click=_nav_home)
     _sourcing_path = Path(__file__).parent / "painel_sourcing.html"
     if _sourcing_path.exists():
-        _sourcing_html = _sourcing_path.read_text(encoding="utf-8")
-        components.html(_sourcing_html, height=900, scrolling=True)
+        components.html(_sourcing_path.read_text(encoding="utf-8"), height=880, scrolling=True)
     else:
-        st.error("Arquivo painel_sourcing.html não encontrado. Certifique-se de que ele está na mesma pasta do app.py.")
+        st.error("Arquivo painel_sourcing.html não encontrado.")
 
 elif secao == "🗺️  Mapa Cias Aéreas":
     import streamlit.components.v1 as components
     from pathlib import Path
+    st.markdown("""
+    <style>
+    [data-testid="stSidebar"]        { display: none !important; }
+    [data-testid="collapsedControl"] { display: none !important; }
+    .block-container { padding: 0.5rem 1rem 0 !important; max-width: 100% !important; }
+    </style>
+    """, unsafe_allow_html=True)
+    _back_col, _ = st.columns([1, 8])
+    with _back_col:
+        st.button("← Início", key="btn_back_mapa", on_click=_nav_home)
     _mapa_path = Path(__file__).parent / "mapa_cias_aereas.html"
     if _mapa_path.exists():
-        _mapa_html = _mapa_path.read_text(encoding="utf-8")
-        components.html(_mapa_html, height=900, scrolling=True)
+        components.html(_mapa_path.read_text(encoding="utf-8"), height=880, scrolling=True)
     else:
-        st.error("Arquivo mapa_cias_aereas.html não encontrado. Certifique-se de que ele está na mesma pasta do app.py.")
+        st.error("Arquivo mapa_cias_aereas.html não encontrado.")

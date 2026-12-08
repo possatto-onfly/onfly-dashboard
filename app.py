@@ -4607,95 +4607,64 @@ def _analises_query(pergunta: str, i_str: str, f_str: str) -> dict:
 if secao is None:
     st.markdown("""
     <style>
-    /* ── Home: esconde sidebar e expande container ── */
-    [data-testid="stSidebar"]      { display: none !important; }
+    [data-testid="stSidebar"]        { display: none !important; }
     [data-testid="collapsedControl"] { display: none !important; }
-    .block-container { padding: 0 !important; max-width: 100% !important; }
+    .block-container { max-width: 900px !important; padding-top: 3rem !important; }
     .stApp { background: linear-gradient(145deg, #E8F3FF 0%, #F5F8FF 55%, #EDF0FF 100%) !important; }
-
-    /* ── Hub layout ── */
-    .hub-outer {
-        min-height: 100vh;
-        display: flex; flex-direction: column;
-        align-items: center; justify-content: center;
-        gap: 56px; padding: 64px 24px 48px;
-    }
-    .hub-brand { text-align: center; }
     .hub-brand-name {
-        font-size: 2.6rem; font-weight: 900; letter-spacing: -0.05em;
+        font-size: 2.6rem; font-weight: 900; letter-spacing: -0.05em; text-align: center;
         background: linear-gradient(135deg, #1890FF 0%, #0057CC 100%);
         -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        background-clip: text; margin: 0 0 6px;
+        background-clip: text; margin: 0 0 4px;
     }
     .hub-brand-tag {
-        font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
-        text-transform: uppercase; color: #94A3B8;
-    }
-
-    /* ── Cards grid ── */
-    .hub-grid {
-        display: flex; gap: 20px; flex-wrap: wrap;
-        justify-content: center; max-width: 860px; width: 100%;
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
+        text-transform: uppercase; color: #94A3B8; text-align: center;
+        margin-bottom: 48px;
     }
     .hub-card {
-        background: rgba(255,255,255,0.75);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-radius: 24px;
-        width: 240px;
-        padding: 44px 24px 28px;
-        text-align: center;
-        box-shadow: 0 2px 24px rgba(24,100,255,0.07), inset 0 0 0 1px rgba(255,255,255,0.9);
-        border: 1.5px solid rgba(200,218,255,0.6);
+        background: rgba(255,255,255,0.78); backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px); border-radius: 24px;
+        padding: 40px 20px 20px; text-align: center;
+        box-shadow: 0 2px 24px rgba(24,100,255,0.07);
+        border: 1.5px solid rgba(200,218,255,0.7);
         transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        margin-bottom: 8px;
     }
     .hub-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 16px 48px rgba(24,100,255,0.14), inset 0 0 0 1.5px #1890FF;
+        transform: translateY(-6px);
+        box-shadow: 0 12px 40px rgba(24,100,255,0.13);
         border-color: #1890FF;
     }
-    .hub-card-icon { font-size: 3.6rem; display: block; margin-bottom: 18px; }
+    .hub-card-icon { font-size: 3.4rem; display: block; margin-bottom: 14px; }
     .hub-card-name { font-size: 1.05rem; font-weight: 700; color: #1D2939; margin: 0 0 6px; }
-    .hub-card-desc { font-size: 0.78rem; color: #94A3B8; line-height: 1.6; margin: 0 0 20px; }
-
-    @media (max-width: 640px) {
-        .hub-card { width: 100%; max-width: 320px; padding: 36px 20px 24px; }
-        .hub-outer { gap: 36px; padding: 48px 16px 36px; }
-        .hub-brand-name { font-size: 2rem; }
-    }
+    .hub-card-desc { font-size: 0.78rem; color: #94A3B8; line-height: 1.6; margin: 0; }
     </style>
-
-    <div class="hub-outer">
-        <div class="hub-brand">
-            <div class="hub-brand-name">onfly</div>
-            <div class="hub-brand-tag">Central de Agentes</div>
-        </div>
-        <div class="hub-grid">
-            <div class="hub-card">
-                <span class="hub-card-icon">📊</span>
-                <p class="hub-card-name">Analytics</p>
-                <p class="hub-card-desc">GMV, Take Rate, Cias Aéreas, Destinos e Clientes</p>
-            </div>
-            <div class="hub-card">
-                <span class="hub-card-icon">✈️</span>
-                <p class="hub-card-name">Sourcing Aéreo</p>
-                <p class="hub-card-desc">Painel de controle do time de sourcing</p>
-            </div>
-            <div class="hub-card">
-                <span class="hub-card-icon">🗺️</span>
-                <p class="hub-card-name">Mapa Cias Aéreas</p>
-                <p class="hub-card-desc">Mapeamento visual dos acordos aéreos</p>
-            </div>
-        </div>
-    </div>
+    <div class="hub-brand-name">onfly</div>
+    <div class="hub-brand-tag">Central de Agentes</div>
     """, unsafe_allow_html=True)
 
     _c1, _c2, _c3 = st.columns(3, gap="large")
     with _c1:
+        st.markdown("""<div class="hub-card">
+            <span class="hub-card-icon">📊</span>
+            <p class="hub-card-name">Analytics</p>
+            <p class="hub-card-desc">GMV, Take Rate, Cias Aéreas, Destinos e Clientes</p>
+        </div>""", unsafe_allow_html=True)
         st.button("Abrir Analytics", key="btn_home_analytics", use_container_width=True, type="primary", on_click=_nav_analytics)
     with _c2:
+        st.markdown("""<div class="hub-card">
+            <span class="hub-card-icon">✈️</span>
+            <p class="hub-card-name">Sourcing Aéreo</p>
+            <p class="hub-card-desc">Painel de controle do time de sourcing</p>
+        </div>""", unsafe_allow_html=True)
         st.button("Abrir Sourcing", key="btn_home_sourcing", use_container_width=True, on_click=_nav_sourcing)
     with _c3:
+        st.markdown("""<div class="hub-card">
+            <span class="hub-card-icon">🗺️</span>
+            <p class="hub-card-name">Mapa Cias Aéreas</p>
+            <p class="hub-card-desc">Mapeamento visual dos acordos aéreos</p>
+        </div>""", unsafe_allow_html=True)
         st.button("Abrir Mapa", key="btn_home_mapa", use_container_width=True, on_click=_nav_mapa)
 
 elif secao == "📊  GMV":

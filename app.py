@@ -1699,6 +1699,20 @@ def q_pricing(origem: str, destino: str, inicio: str, fim: str) -> pd.DataFrame:
     return df
 
 
+# ── Callbacks de navegação da home page ──────────────────────────────────────
+def _nav_analytics():
+    st.session_state.sel_grupo = "📊  Resultados"
+    st.session_state.sel_secao = "📊  GMV"
+
+def _nav_sourcing():
+    st.session_state.sel_grupo = "🛫  Sourcing Aéreo"
+
+def _nav_home():
+    for _k in ["sel_grupo", "sel_secao"]:
+        if _k in st.session_state:
+            del st.session_state[_k]
+
+
 # ─── Sidebar ──────────────────────────────────────────────────────────────────
 with st.sidebar:
     # Logo
@@ -1724,11 +1738,7 @@ with st.sidebar:
 
     # ── Voltar ao início ──
     if st.session_state.get("sel_grupo") is not None:
-        if st.button("🏠 Início", use_container_width=True, key="btn_home_sidebar"):
-            for _k in ["sel_grupo", "sel_secao"]:
-                if _k in st.session_state:
-                    del st.session_state[_k]
-            st.rerun()
+        st.button("🏠 Início", use_container_width=True, key="btn_home_sidebar", on_click=_nav_home)
         st.markdown("<hr style='border-color:#E8ECF0;margin:16px 0;'>", unsafe_allow_html=True)
 
     # ── Moeda ──
@@ -4629,10 +4639,7 @@ if secao is None:
             <p class="app-card-desc">GMV, Take Rate, Cias Aéreas, Destinos, Clientes e análises de viagens corporativas.</p>
         </div>
         """, unsafe_allow_html=True)
-        if st.button("Acessar Analytics →", key="btn_home_analytics", use_container_width=True, type="primary"):
-            st.session_state.sel_grupo = "📊  Resultados"
-            st.session_state.sel_secao = "📊  GMV"
-            st.rerun()
+        st.button("Acessar Analytics →", key="btn_home_analytics", use_container_width=True, type="primary", on_click=_nav_analytics)
     with col2:
         st.markdown("""
         <div class="app-card">
@@ -4641,9 +4648,7 @@ if secao is None:
             <p class="app-card-desc">Painel de controle e acompanhamento do time de sourcing aéreo.</p>
         </div>
         """, unsafe_allow_html=True)
-        if st.button("Acessar Sourcing →", key="btn_home_sourcing", use_container_width=True):
-            st.session_state.sel_grupo = "🛫  Sourcing Aéreo"
-            st.rerun()
+        st.button("Acessar Sourcing →", key="btn_home_sourcing", use_container_width=True, on_click=_nav_sourcing)
 
 elif secao == "📊  GMV":
     tab_geral, tab_latam, tab_azul, tab_gol, tab_amadeus = st.tabs([

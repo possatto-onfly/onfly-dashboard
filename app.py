@@ -1707,6 +1707,9 @@ def _nav_analytics():
 def _nav_sourcing():
     st.session_state.sel_grupo = "🛫  Sourcing Aéreo"
 
+def _nav_mapa():
+    st.session_state.sel_grupo = "🗺️  Mapa Cias Aéreas"
+
 def _nav_home():
     for _k in ["sel_grupo", "sel_secao"]:
         if _k in st.session_state:
@@ -1770,6 +1773,7 @@ with st.sidebar:
         "📝  Anotações":  [],
         "🤝  CRM Aéreo":  [],
         "🛫  Sourcing Aéreo": [],
+        "🗺️  Mapa Cias Aéreas": [],
     }
     st.markdown("<p style='font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#8C9BAB;margin-bottom:6px;'>Grupo</p>", unsafe_allow_html=True)
     grupo = st.selectbox("", list(GRUPOS.keys()), index=None, placeholder="Selecione...", label_visibility="collapsed", key="sel_grupo")
@@ -4630,7 +4634,7 @@ if secao is None:
     </div>
     """, unsafe_allow_html=True)
 
-    col1, col2 = st.columns(2, gap="large")
+    col1, col2, col3 = st.columns(3, gap="large")
     with col1:
         st.markdown("""
         <div class="app-card">
@@ -4649,6 +4653,15 @@ if secao is None:
         </div>
         """, unsafe_allow_html=True)
         st.button("Acessar Sourcing →", key="btn_home_sourcing", use_container_width=True, on_click=_nav_sourcing)
+    with col3:
+        st.markdown("""
+        <div class="app-card">
+            <span class="app-card-icon">🗺️</span>
+            <p class="app-card-title">Mapa Cias Aéreas</p>
+            <p class="app-card-desc">Mapeamento visual dos acordos e presença das companhias aéreas.</p>
+        </div>
+        """, unsafe_allow_html=True)
+        st.button("Acessar Mapa →", key="btn_home_mapa", use_container_width=True, on_click=_nav_mapa)
 
 elif secao == "📊  GMV":
     tab_geral, tab_latam, tab_azul, tab_gol, tab_amadeus = st.tabs([
@@ -7728,3 +7741,13 @@ elif secao == "🛫  Sourcing Aéreo":
         components.html(_sourcing_html, height=900, scrolling=True)
     else:
         st.error("Arquivo painel_sourcing.html não encontrado. Certifique-se de que ele está na mesma pasta do app.py.")
+
+elif secao == "🗺️  Mapa Cias Aéreas":
+    import streamlit.components.v1 as components
+    from pathlib import Path
+    _mapa_path = Path(__file__).parent / "mapa_cias_aereas.html"
+    if _mapa_path.exists():
+        _mapa_html = _mapa_path.read_text(encoding="utf-8")
+        components.html(_mapa_html, height=900, scrolling=True)
+    else:
+        st.error("Arquivo mapa_cias_aereas.html não encontrado. Certifique-se de que ele está na mesma pasta do app.py.")
